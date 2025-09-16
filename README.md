@@ -32,7 +32,7 @@ Spin up the full demo stack (Keycloak, MongoDB, Backend, Frontend) locally with 
 ## Quick start
 
 ```bash
-docker compose pull
+docker compose build
 docker compose up -d
 ```
 
@@ -46,7 +46,7 @@ docker compose up -d
 
 ```
 coordinator@test.com
-myuser@test.com
+user@user.nl
 developer@test.com
 ```
 ```
@@ -92,6 +92,45 @@ docker compose up -d
 If you change host ports, ensure:
 - Frontend’s API base URL points to the backend host port (env `NEXT_PUBLIC_API_BASE_URL` if used).
 - Keycloak client has matching **Redirect URIs** and **Web Origins** (e.g., `http://localhost:4000/*`).
+
+---
+
+## Updating seed data
+
+Start the docker compose project.
+
+### Option 1: Modify the data through the UI
+
+### Option 2: Modify the data through the Mongo shell
+
+Start the mongo shell:
+
+```shell
+docker exec -it mongo-seeded mongosh 'mongodb://root:example@mongodb:27017/vre_level?authSource=admin'
+```
+
+Modify the data (e.g. delete virtual labs we don't want):
+
+```js
+db.labs.find({}, {assigned_users: 0, levels: 0})
+db.labs.deleteOne({_id: ObjectId('686537e19695e3b6cd3d23d1')})
+db.labs.deleteOne({_id: ObjectId('6866505533e21992399a73e6')})
+db.labs.deleteOne({_id: ObjectId('686f933204c30a78648f509e')})
+```
+
+### Save the updated data
+
+Create a new seed:
+
+```shell
+docker exec -it mongo-seeded mongodump 'mongodb://root:example@mongodb:27017/vre_level?authSource=admin' --archive=/mnt/seeds/my-seed.archive.gz --gzip
+```
+
+Update the default seed:
+
+```shell
+cp mongo/seeds/my-seed.archive.gz mongo/docker-entrypoint-initdb.d/seed.archive.gz
+```
 
 ---
 

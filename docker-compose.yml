@@ -12,10 +12,14 @@ services:
     # pull_policy: always
 
   mongodb:
-    image: ghcr.io/ikoko3/mongo-preseed:poc
+    image: ghcr.io/qcdis/vl-readiness-poc-mongo-preseed:local
     container_name: mongo-seeded
+    build:
+      context: mongo
     ports:
       - "27017:27017"
+    volumes:
+      - ./mongo/seeds/:/mnt/seeds/
     environment:
       MONGO_INITDB_ROOT_USERNAME: root
       MONGO_INITDB_ROOT_PASSWORD: example
