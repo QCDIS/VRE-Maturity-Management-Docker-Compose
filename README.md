@@ -131,6 +131,7 @@ Update the default seed:
 ```shell
 cp mongo/seeds/my-seed.archive.gz mongo/docker-entrypoint-initdb.d/seed.archive.gz
 ```
+The data is updated after a `docker compose build`.
 
 ---
 
