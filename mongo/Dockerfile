@@ -5,7 +5,7 @@ FROM mongo:7
 ENV MONGO_INITDB_DATABASE=appdb
 
 # Copy the init assets
-COPY docker-entrypoint-initdb.d/ /docker-entrypoint-initdb.d/
+COPY --chmod=755 docker-entrypoint-initdb.d/ /docker-entrypoint-initdb.d/
 
 # Important on Windows: convert CRLF->LF and make scripts executable
 # (Uses sed which is available in this base image)
